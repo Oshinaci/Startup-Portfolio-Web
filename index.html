@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="id" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Startup • Portfolio</title>
+  <meta name="description" content="Website startup + portfolio modern dengan dark mode, animasi scroll, dan kontak WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-elev: #12151a;
+      --text: #e6eaf2;
+      --muted: #a8b0be;
+      --brand: #4f46e5; /* indigo */
+      --brand-2: #22d3ee; /* cyan */
+      --card: #0f1216;
+      --stroke: #1f2430;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    :root.light {
+      --bg: #f7f8fb;
+      --bg-elev: #ffffff;
+      --text: #0f172a;
+      --muted: #52607a;
+      --brand: #4338ca;
+      --brand-2: #0891b2;
+      --card: #ffffff;
+      --stroke: #e6e9ef;
+      --shadow: 0 12px 40px rgba(2,6,23,.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 100% -10%, rgba(79,70,229,.18), transparent 60%),
+                  radial-gradient(1000px 600px at -10% 110%, rgba(34,211,238,.14), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .logo { font-weight:800; letter-spacing:.5px; font-size: 1.1rem; display:flex; gap:.6rem; align-items:center; }
+    .logo-badge { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; 
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+      color:white; font-weight:900; font-size:.9rem;
+    }
+    .nav a { opacity:.9; margin-left: 18px; font-weight:600; }
+    .theme-toggle {
+      border: 1px solid var(--stroke); background: var(--bg-elev); color: var(--text);
+      padding: 8px 12px; border-radius: 12px; cursor:pointer; font-weight:600;
+      display:flex; align-items:center; gap:.5rem; box-shadow: var(--shadow);
+    }
+    .hero {
+      position: relative; padding: 80px 0 40px; overflow:hidden;
+    }
+    .glow {
+      position:absolute; inset:-20% -20% auto auto; width: 480px; height: 480px; filter: blur(60px); opacity:.4;
+      background: conic-gradient(from 120deg at 50% 50%, var(--brand), transparent 35%, var(--brand-2), transparent 68%, var(--brand));
+      transform: translateZ(0);
+      animation: spin 20s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items:center; }
+    .headline { font-size: clamp(1.8rem, 2.8vw + 1rem, 3.2rem); line-height:1.15; font-weight:800; margin: 0 0 10px; }
+    .subhead { color: var(--muted); max-width: 60ch; margin: 0 0 26px; }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn {
+      padding: 12px 16px; border-radius: 14px; border:1px solid var(--stroke); background: var(--bg-elev);
+      font-weight:700; display:inline-flex; align-items:center; gap:.6rem; cursor:pointer; transition: transform .06s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; border-color:transparent; }/* Profile + About */
+.about { margin: 40px 0 10px; }
+.profile-card { display:grid; grid-template-columns: 160px 1fr; gap: 24px; align-items:center; background: var(--bg-elev);
+  border:1px solid var(--stroke); padding: 22px; border-radius: 20px; box-shadow: var(--shadow); }
+.avatar-wrap { position:relative; }
+.avatar { width: 160px; height: 160px; border-radius: 999px; overflow:hidden; border: 3px solid color-mix(in oklab, var(--brand) 60%, var(--brand-2)); box-shadow: var(--shadow); }
+.avatar svg { width:100%; height:100%; display:block; }
+.about h3 { margin: 0 0 8px; font-size: 1.3rem; }
+.about p { margin: 0; color: var(--muted); }
+
+/* Skills Board */
+.section { padding: 46px 0 12px; }
+.section h2 { font-size: 1.6rem; margin: 0 0 18px; }
+.board { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.column { background: var(--bg-elev); border: 1px solid var(--stroke); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+.col-title { font-weight:800; margin: 4px 8px 10px; display:flex; align-items:center; gap:.5rem; }
+.chips { display:flex; flex-wrap:wrap; gap: 10px; }
+.chip { padding: 10px 12px; border-radius: 12px; border:1px solid var(--stroke); background: var(--card); font-weight:700; display:flex; gap:.6rem; align-items:center; }
+.chip svg { width: 18px; height:18px; }
+
+/* Projects */
+.projects { display:grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card { background: var(--bg-elev); border:1px solid var(--stroke); border-radius: 18px; overflow:hidden; box-shadow: var(--shadow); display:flex; flex-direction:column; }
+.thumb { aspect-ratio: 16/9; background: radial-gradient(140% 100% at 10% 10%, color-mix(in oklab, var(--brand) 40%, transparent), transparent 60%),
+                          linear-gradient(135deg, color-mix(in oklab, var(--brand) 35%, #000) , color-mix(in oklab, var(--brand-2) 35%, #000));
+         position:relative; }
+.thumb::after { content:""; position:absolute; inset:0; background: linear-gradient(0deg, rgba(0,0,0,.3), transparent 40%); }
+.card-body { padding: 16px; }
+.card h3 { margin: 0 0 8px; }
+.meta { color: var(--muted); font-size:.95rem; margin-bottom: 10px; }
+.card .btn { align-self:flex-start; }
+
+/* Footer */
+footer { border-top:1px solid var(--stroke); margin-top: 56px; padding: 24px 0; color: var(--muted); font-weight:600; }
+
+/* Reveal Animations */
+.reveal { opacity:0; transform: translateY(14px) scale(.98); filter: blur(3px); transition: opacity .7s ease, transform .7s ease, filter .7s ease; }
+.reveal.in { opacity:1; transform: translateY(0) scale(1); filter: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .profile-card { grid-template-columns: 120px 1fr; }
+  .avatar { width:120px; height:120px; }
+  .board { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: 1fr; }
+}
+
+/* Floating WhatsApp */
+.wa-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; }
+.wa-fab a { display:flex; align-items:center; gap:.6rem; padding: 12px 14px; border-radius: 999px; background: #25D366; color:white; font-weight:800; box-shadow: var(--shadow); }
+.wa-fab svg { width: 20px; height:20px; }
+
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="logo-badge">S</span>
+        Startup • Portfolio
+      </div>
+      <nav>
+        <a href="#skills">Keahlian</a>
+        <a href="#projects">Proyek</a>
+        <a href="#about">Tentang</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle tema">
+          <span id="themeIcon" aria-hidden="true">🌙</span> <span class="hide-sm">Mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>  <main>
+    <section class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <h1 class="headline reveal">Bangun Produk Digital yang <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Cepat & Elegan</span></h1>
+          <p class="subhead reveal">Saya membantu startup dan brand merancang, membangun, dan merilis web app yang modern, cepat, serta mudah di-scale.</p>
+          <div class="cta reveal">
+            <a class="btn primary" href="#projects">Lihat 2 Proyek</a>
+            <a class="btn" id="ctaWA" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+          </div>
+        </div>
+        <div id="about" class="about reveal">
+          <div class="profile-card">
+            <div class="avatar-wrap">
+              <div class="avatar" aria-label="Foto Profil">
+                <!-- Avatar SVG Placeholder (bulat) -->
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img">
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#4f46e5"/>
+                      <stop offset="100%" stop-color="#22d3ee"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="200" height="200" fill="#0f172a"/>
+                  <circle cx="100" cy="70" r="38" fill="url(#g)"/>
+                  <rect x="38" y="118" width="124" height="64" rx="32" fill="url(#g)"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3>Tentang Saya</h3>
+              <p>Engineer & desainer produk digital yang fokus pada performa, aksesibilitas, dan pengalaman pengguna. Mengutamakan shipping cepat tanpa kompromi kualitas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- Skills Board -->
+<section id="skills" class="section container">
+  <h2 class="reveal">Keahlian</h2>
+  <div class="board">
+    <div class="column reveal">
+      <div class="col-title">Frontend</div>
+      <div class="chips">
+        <span class="chip">"+htmlIcon()+" HTML</span>
+        <span class="chip">"+cssIcon()+" CSS</span>
+        <span class="chip">"+jsIcon()+" JavaScript</span>
+        <span class="chip">"+reactIcon()+" React</span>
+        <span class="chip">"+tailwindIcon()+" Tailwind</span>
+      </div>
+    </div>
+    <div class="column reveal">
+      <div class="col-title">Backend</div>
+      <div class="chips">
+        <span class="chip">"+nodeIcon()+" Node.js</span>
+        <span class="chip">"+dbIcon()+" PostgreSQL</span>
+        <span class="chip">"+apiIcon()+" REST API</span>
+      </div>
+    </div>
+    <div class="column reveal">
+      <div class="col-title">Tools</div>
+      <div class="chips">
+        <span class="chip">"+gitIcon()+" Git</span>
+        <span class="chip">"+figmaIcon()+" Figma</span>
+        <span class="chip">"+vercelIcon()+" Vercel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects (2 items) -->
+<section id="projects" class="section container">
+  <h2 class="reveal">Proyek Terpilih</h2>
+  <div class="projects">
+    <article class="card reveal">
+      <div class="thumb" role="img" aria-label="Thumbnail proyek SaaS"></div>
+      <div class="card-body">
+        <h3>SaaS Analytics Dashboard</h3>
+        <div class="meta">React • Node • PostgreSQL</div>
+        <p>Membangun dashboard metrik real-time dengan authentication, chart interaktif, dan export laporan.</p>
+        <a class="btn" href="#" onclick="alert('Demo placeholder. Tautkan URL proyek Anda.'); return false;">Lihat Demo</a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="thumb" role="img" aria-label="Thumbnail eCommerce"></div>
+      <div class="card-body">
+        <h3>Headless eCommerce</h3>
+        <div class="meta">Next.js • Stripe • CMS</div>
+        <p>Implementasi storefront cepat dengan checkout aman, search, dan manajemen konten headless.</p>
+        <a class="btn" href="#" onclick="alert('Demo placeholder. Tautkan URL proyek Anda.'); return false;">Lihat Demo</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer class="container">
+  © 2025 All Rights Reserved
+</footer>
+
+  </main>  <!-- WhatsApp Floating Button -->  <div class="wa-fab">
+    <a id="waButton" target="_blank" rel="noopener" aria-label="Chat di WhatsApp">
+      "+waIcon()+" WhatsApp
+    </a>
+  </div>  <script>
+    // ====== KONFIGURASI CEPAT ======
+    const WA_PHONE = '6282124643404'; // Ganti ke nomor WhatsApp Anda (format internasional, tanpa +)
+    const WA_TEXT  = 'Halo! Saya tertarik dengan jasa Anda.'; // Pesan default
+
+    // ====== Tema (Dark/Light) ======
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    const root = document.documentElement;
+    if (savedTheme) {
+      root.classList.toggle('light', savedTheme === 'light');
+    } else if (prefersLight) {
+      root.classList.add('light');
+    }
+    updateThemeIcon();
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('light');
+      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+      updateThemeIcon();
+    });
+    function updateThemeIcon(){
+      const el = document.getElementById('themeIcon');
+      el.textContent = root.classList.contains('light') ? '🌞' : '🌙';
+    }
+
+    // ====== WhatsApp Links ======
+    const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_TEXT)}`;
+    document.getElementById('waButton').href = waUrl;
+    const ctaWA = document.getElementById('ctaWA');
+    if (ctaWA) ctaWA.href = waUrl;
+
+    // ====== Scroll Reveal ======
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .16 });
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // ====== Small parallax effect for hero glow ======
+    const glow = document.querySelector('.glow');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY; // subtle parallax
+      glow.style.transform = `translate3d(0, ${y * 0.08}px, 0) rotate(${(y*0.02)%360}deg)`;
+    }, { passive:true });
+
+    // ====== Inline SVG icon helpers (rendered server-side in this demo via string concat) ======
+    // (Kosong karena sudah digantikan pada HTML di atas)
+  </script>  <script>
+    // ====== ICON SPRITES as functions (injected as strings) ======
+    function svg(str){ return str; }
+    function htmlIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M3 3h18v18H3z' opacity='.2'/><path d='M7 8h7M7 12h10M7 16h5'/></svg>`); }
+    function cssIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M4 4h16v16H4z' opacity='.2'/><path d='M7 9h10M7 13h7M7 17h10'/></svg>`); }
+    function jsIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><rect x='3' y='3' width='18' height='18' rx='4' opacity='.2'/><path d='M9 8v8m6-8v5a3 3 0 0 1-3 3h-1'/></svg>`); }
+    function reactIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><circle cx='12' cy='12' r='2'/><ellipse cx='12' cy='12' rx='9' ry='4.5' opacity='.35'/><ellipse cx='12' cy='12' rx='9' ry='4.5' transform='rotate(60 12 12)' opacity='.35'/><ellipse cx='12' cy='12' rx='9' ry='4.5' transform='rotate(-60 12 12)' opacity='.35'/></svg>`); }
+    function tailwindIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M4 13c2-6 6-6 8-2 2 4 6 4 8-2' opacity='.35'/><path d='M4 13c2-6 6-6 8-2 2 4 6 4 8-2' transform='translate(0 4)'/></svg>`); }
+    function nodeIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M12 3l9 5v8l-9 5-9-5V8z' opacity='.25'/><path d='M7 10l5 3 5-3'/></svg>`); }
+    function dbIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6'/></svg>`); }
+    function apiIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M4 12h6M14 12h6'/><circle cx='12' cy='12' r='2'/></svg>`); }
+    function gitIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><path d='M3 12l9-9 9 9-9 9-9-9z' opacity='.25'/><circle cx='12' cy='7' r='1.5'/><circle cx='12' cy='12' r='1.5'/><circle cx='12' cy='17' r='1.5'/><path d='M12 8.5v3m0 3v3'/></svg>`); }
+    function figmaIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6'><circle cx='9' cy='6.5' r='2.5'/><circle cx='9' cy='12' r='2.5'/><circle cx='9' cy='17.5' r='2.5'/><rect x='12' y='4' width='6' height='6' rx='3' opacity='.35'/><rect x='12' y='10' width='6' height='10' rx='3'/></svg>`); }
+    function vercelIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='currentColor'><path d='M12 4l10 16H2z'/></svg>`); }
+    function waIcon(){ return svg(`<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M.5 12A11.5 11.5 0 1 1 22 17.2L24 24l-6.9-2A11.5 11.5 0 0 1 .5 12Zm11.7-6.5a7.2 7.2 0 0 0-6.9 9.4l.2.6-1.3 4.7 4.9-1.3.6.2a7.2 7.2 0 1 0 2.6-13.6Zm4.2 9.9c-.2.6-1.1 1-1.5 1.1-.4.1-.9.2-1.5 0-.3-.1-.8-.3-1.4-.6-2.4-1.1-4-3.8-4.1-4-.1-.1-1-1.3-1-2.5 0-1.2.6-1.7.9-1.9.2-.1.5-.2.8-.2h.4c.1 0 .3 0 .5.4.2.6.6 1.4.7 1.5.1.2.1.3 0 .5-.2.3-.3.5-.5.8-.1.2-.3.4-.1.7.2.3.9 1.5 2.1 2.5 1.5 1.3 2.6 1.7 3 .1.2-.2.5-.4.7-.3.2.1 1.2.6 1.4.7.1.1.2.1.2.2 0 .1.1.6-.1 1.2Z'/></svg>`); }
+  </script></body>
+</html>
